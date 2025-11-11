@@ -1,0 +1,16 @@
+[Unit]
+Description=Data Downloader Scheduler
+After=network.target
+
+[Service]
+Type=simple
+User=%i
+WorkingDirectory=/home/user/datasets
+ExecStart=/bin/bash /home/user/datasets/run_scheduler.sh
+Restart=on-failure
+RestartSec=60
+StandardOutput=append:/home/user/datasets/scheduler.log
+StandardError=append:/home/user/datasets/scheduler.log
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,16 @@
+[project]
+name = "data-downloader"
+version = "0.1.0"
+description = "Automated data download and conversion from data.gov.tw"
+requires-python = ">=3.9"
+dependencies = [
+    "requests>=2.31.0",
+    "pandas>=2.1.0",
+    "schedule>=1.2.0",
+    "python-dotenv>=1.0.0",
+    "openpyxl>=3.1.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

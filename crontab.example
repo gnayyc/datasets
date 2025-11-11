@@ -1,0 +1,20 @@
+# 使用 crontab 定期執行下載
+# Using crontab for periodic execution
+
+# 每天早上 9:00 執行
+# Run daily at 9:00 AM
+0 9 * * * cd /home/user/datasets && /bin/bash run_once.sh >> scheduler.log 2>&1
+
+# 每 6 小時執行一次
+# Run every 6 hours
+0 */6 * * * cd /home/user/datasets && /bin/bash run_once.sh >> scheduler.log 2>&1
+
+# 每週一早上 8:00 執行
+# Run every Monday at 8:00 AM
+0 8 * * 1 cd /home/user/datasets && /bin/bash run_once.sh >> scheduler.log 2>&1
+
+# 安裝方式：
+# 1. 編輯 crontab: crontab -e
+# 2. 複製上面其中一行到 crontab 檔案中
+# 3. 儲存並離開
+# 4. 檢查: crontab -l
